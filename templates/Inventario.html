@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Inventario - Sistema Ferrecar</title>
+    {% load static %}
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/Inventario.css' %}">
+</head>
+<body>
+    <!-- Header -->
+    <nav class="top-header">
+        <div class="header-left">
+            <div class="logo">
+                <span class="logo-icon">F</span>
+                <span class="company-name">Ferrecar</span>
+            </div>
+            <div class="user-role">Panel del Administrador</div>
+        </div>
+        
+        <div class="header-menu">
+            <a href="/usuarios/" class="menu-link">Usuarios</a>
+            <a href="/inventario/" class="menu-link active">Inventario</a>
+            <a href="/reportes/" class="menu-link">Reportes</a>
+            <button class="btn-salir">Salir</button>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1 class="page-title">Gestión de Inventario</h1>
+            
+            <div class="action-buttons">
+                <button class="btn btn-ingreso" data-bs-toggle="modal" data-bs-target="#ingresoModal">
+                    <i class="fas fa-plus"></i>
+                    Ingreso
+                </button>
+                <button class="btn btn-salida" data-bs-toggle="modal" data-bs-target="#salidaModal">
+                    <i class="fas fa-minus"></i>
+                    Salida
+                </button>
+            </div>
+        </div>
+
+        <!-- Alertas de Stock Bajo -->
+        <div class="alerts-container" id="stockAlerts">
+            <div class="alert-item">
+                <i class="fas fa-exclamation-triangle alert-icon"></i>
+                <span><strong>Cemento 25kg</strong> - Solo quedan 5 unidades en Sucursal Centro</span>
+                <button class="btn-close-alert">&times;</button>
+            </div>
+            <div class="alert-item">
+                <i class="fas fa-exclamation-triangle alert-icon"></i>
+                <span><strong>Fierro 10mm</strong> - Stock crítico en Sucursal Sur (2 unidades)</span>
+                <button class="btn-close-alert">&times;</button>
+            </div>
+        </div>
+
+        <!-- Filtros -->
+        <div class="filters-section">
+            <div class="row">
+                <div class="col-md-3">
+                    <label for="filtroSucursal" class="form-label">Sucursal</label>
+                    <select class="form-select" id="filtroSucursal">
+                        <option value="">Todas las sucursales</option>
+                        <option value="centro">Sucursal Centro</option>
+                        <option value="norte">Sucursal Norte</option>
+                        <option value="sur">Sucursal Sur</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label for="filtroFamilia" class="form-label">Familia</label>
+                    <select class="form-select" id="filtroFamilia">
+                        <option value="">Todas las familias</option>
+                        <option value="construccion">Construcción</option>
+                        <option value="ferreteria">Ferretería</option>
+                        <option value="plomeria">Plomería</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label for="buscarProducto" class="form-label">Buscar Producto</label>
+                    <input type="text" class="form-control" id="buscarProducto" placeholder="SKU, nombre o descripción">
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">&nbsp;</label>
+                    <button class="btn btn-primary w-100" id="btnFiltrar">
+                        <i class="fas fa-search"></i> Filtrar
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabla de Inventario -->
+        <div class="inventory-table-container">
+            <table class="table inventory-table">
+                <thead>
+                    <tr>
+                        <th>FECHA</th>
+                        <th>TIPO</th>
+                        <th>MATERIAL</th>
+                        <th>CANTIDAD</th>
+                        <th>RESPONSABLE</th>
+                        <th>SUCURSAL</th>
+                        <th>ACCIONES</th>
+                    </tr>
+                </thead>
+                <tbody id="inventoryTableBody">
+                    <tr>
+                        <td>2025-08-30</td>
+                        <td><span class="badge badge-ingreso">Ingreso</span></td>
+                        <td>Cemento 25kg</td>
+                        <td>50</td>
+                        <td>María</td>
+                        <td>Centro</td>
+                        <td>
+                            <button class="btn-action btn-edit" title="Editar">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn-action btn-delete" title="Eliminar">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>2025-08-31</td>
+                        <td><span class="badge badge-salida">Salida</span></td>
+                        <td>Fierro 10mm</td>
+                        <td>20</td>
+                        <td>Pedro</td>
+                        <td>Sur</td>
+                        <td>
+                            <button class="btn-action btn-edit" title="Editar">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn-action btn-delete" title="Eliminar">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>2025-09-01</td>
+                        <td><span class="badge badge-traspaso">Traspaso</span></td>
+                        <td>Tuberías PVC</td>
+                        <td>15</td>
+                        <td>Ana</td>
+                        <td>Norte → Centro</td>
+                        <td>
+                            <button class="btn-action btn-edit" title="Editar">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn-action btn-delete" title="Eliminar">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Paginación -->
+        <div class="pagination-container">
+            <nav aria-label="Paginación de inventario">
+                <ul class="pagination">
+                    <li class="page-item disabled">
+                        <a class="page-link" href="#" tabindex="-1">Anterior</a>
+                    </li>
+                    <li class="page-item active">
+                        <a class="page-link" href="#">1</a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="#">2</a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="#">3</a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="#">Siguiente</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Modal Ingreso -->
+    <div class="modal fade" id="ingresoModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Registrar Ingreso de Material</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="formIngreso">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label for="ingresoSucursal" class="form-label">Sucursal</label>
+                                <select class="form-select" id="ingresoSucursal" required>
+                                    <option value="">Seleccionar sucursal</option>
+                                    <option value="centro">Sucursal Centro</option>
+                                    <option value="norte">Sucursal Norte</option>
+                                    <option value="sur">Sucursal Sur</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="ingresoProveedor" class="form-label">Proveedor</label>
+                                <select class="form-select" id="ingresoProveedor" required>
+                                    <option value="">Seleccionar proveedor</option>
+                                    <option value="proveedor-a">Proveedor A</option>
+                                    <option value="proveedor-b">Proveedor B</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="col-md-8">
+                                <label for="ingresoProducto" class="form-label">Producto</label>
+                                <select class="form-select" id="ingresoProducto" required>
+                                    <option value="">Seleccionar producto</option>
+                                    <option value="cemento">Cemento 25kg</option>
+                                    <option value="fierro">Fierro 10mm</option>
+                                    <option value="tuberia">Tuberías PVC</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="ingresoCantidad" class="form-label">Cantidad</label>
+                                <input type="number" class="form-control" id="ingresoCantidad" min="1" required>
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="col-12">
+                                <label for="ingresoObservaciones" class="form-label">Observaciones</label>
+                                <textarea class="form-control" id="ingresoObservaciones" rows="3" placeholder="Comentarios adicionales (opcional)"></textarea>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-success" id="btnGuardarIngreso">
+                        <i class="fas fa-save"></i> Registrar Ingreso
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Salida -->
+    <div class="modal fade" id="salidaModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Registrar Salida de Material</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="formSalida">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label for="salidaSucursal" class="form-label">Sucursal Origen</label>
+                                <select class="form-select" id="salidaSucursal" required>
+                                    <option value="">Seleccionar sucursal</option>
+                                    <option value="centro">Sucursal Centro</option>
+                                    <option value="norte">Sucursal Norte</option>
+                                    <option value="sur">Sucursal Sur</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="salidaTipo" class="form-label">Tipo de Salida</label>
+                                <select class="form-select" id="salidaTipo" required>
+                                    <option value="">Seleccionar tipo</option>
+                                    <option value="venta">Venta</option>
+                                    <option value="traspaso">Traspaso</option>
+                                    <option value="ajuste">Ajuste</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="col-md-8">
+                                <label for="salidaProducto" class="form-label">Producto</label>
+                                <select class="form-select" id="salidaProducto" required>
+                                    <option value="">Seleccionar producto</option>
+                                    <option value="cemento">Cemento 25kg (Stock: 50)</option>
+                                    <option value="fierro">Fierro 10mm (Stock: 25)</option>
+                                    <option value="tuberia">Tuberías PVC (Stock: 30)</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="salidaCantidad" class="form-label">Cantidad</label>
+                                <input type="number" class="form-control" id="salidaCantidad" min="1" required>
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="col-12">
+                                <label for="salidaObservaciones" class="form-label">Observaciones</label>
+                                <textarea class="form-control" id="salidaObservaciones" rows="3" placeholder="Motivo de la salida, cliente, etc."></textarea>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-danger" id="btnGuardarSalida">
+                        <i class="fas fa-save"></i> Registrar Salida
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Cerrar alertas
+        document.querySelectorAll('.btn-close-alert').forEach(btn => {
+            btn.addEventListener('click', function() {
+                this.parentElement.style.display = 'none';
+            });
+        });
+
+        // Filtros
+        document.getElementById('btnFiltrar').addEventListener('click', function() {
+            const sucursal = document.getElementById('filtroSucursal').value;
+            const familia = document.getElementById('filtroFamilia').value;
+            const busqueda = document.getElementById('buscarProducto').value;
+            
+            console.log('Filtros aplicados:', { sucursal, familia, busqueda });
+            // Aquí se implementaría la lógica de filtrado
+        });
+
+        // Guardar ingreso
+        document.getElementById('btnGuardarIngreso').addEventListener('click', function() {
+            const form = document.getElementById('formIngreso');
+            if (form.checkValidity()) {
+                alert('Ingreso registrado exitosamente (Demo)');
+                bootstrap.Modal.getInstance(document.getElementById('ingresoModal')).hide();
+                form.reset();
+            } else {
+                form.reportValidity();
+            }
+        });
+
+        // Guardar salida
+        document.getElementById('btnGuardarSalida').addEventListener('click', function() {
+            const form = document.getElementById('formSalida');
+            if (form.checkValidity()) {
+                alert('Salida registrada exitosamente (Demo)');
+                bootstrap.Modal.getInstance(document.getElementById('salidaModal')).hide();
+                form.reset();
+            } else {
+                form.reportValidity();
+            }
+        });
+
+        // Acciones de tabla
+        document.querySelectorAll('.btn-edit').forEach(btn => {
+            btn.addEventListener('click', function() {
+                alert('Editar registro (Demo)');
+            });
+        });
+
+        document.querySelectorAll('.btn-delete').forEach(btn => {
+            btn.addEventListener('click', function() {
+                if (confirm('¿Está seguro de eliminar este registro?')) {
+                    alert('Registro eliminado (Demo)');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

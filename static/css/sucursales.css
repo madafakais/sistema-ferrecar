@@ -1,0 +1,539 @@
+/* Gestión de Sucursales - Sistema Ferrecar */
+
+/* Variables CSS */
+:root {
+    --ferrecar-green: #00d4aa;
+    --ferrecar-blue: #2c5aa0;
+    --central-gold: #ffd700;
+    --norte-blue: #4a90e2;
+    --sur-green: #00d4aa;
+    --oriente-orange: #ff8c00;
+    --success-green: #28a745;
+    --warning-orange: #ffc107;
+    --info-blue: #17a2b8;
+    --light-gray: #f8f9fa;
+    --border-color: #dee2e6;
+    --text-dark: #2c3e50;
+}
+
+/* Base Styles */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f5f6fa;
+    margin: 0;
+    padding: 0;
+}
+
+/* Header Styles */
+.header {
+    background: linear-gradient(135deg, var(--ferrecar-blue) 0%, #1e3a6f 100%);
+    color: white;
+    padding: 1rem 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.header-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+/* Breadcrumb Navigation */
+.breadcrumb-nav {
+    background-color: white;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.breadcrumb {
+    margin-bottom: 0;
+}
+
+.breadcrumb-item a {
+    color: var(--ferrecar-blue);
+    text-decoration: none;
+}
+
+.breadcrumb-item a:hover {
+    text-decoration: underline;
+}
+
+/* Main Content */
+.main-content {
+    padding: 2rem 0;
+}
+
+/* Stats Section */
+.stats-section {
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background: white;
+    border-radius: 15px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    border-left: 5px solid;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    height: 100px;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.stat-card.total {
+    border-left-color: var(--ferrecar-blue);
+}
+
+.stat-card.active {
+    border-left-color: var(--success-green);
+}
+
+.stat-card.productos {
+    border-left-color: var(--info-blue);
+}
+
+.stat-card.empleados {
+    border-left-color: var(--warning-orange);
+}
+
+.stat-icon {
+    font-size: 2.5rem;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.stat-card.total .stat-icon {
+    background: linear-gradient(135deg, var(--ferrecar-blue), #1e3a6f);
+}
+
+.stat-card.active .stat-icon {
+    background: linear-gradient(135deg, var(--success-green), #1e7e34);
+}
+
+.stat-card.productos .stat-icon {
+    background: linear-gradient(135deg, var(--info-blue), #117a8b);
+}
+
+.stat-card.empleados .stat-icon {
+    background: linear-gradient(135deg, var(--warning-orange), #e0a800);
+}
+
+.stat-info h3 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 0;
+    color: var(--text-dark);
+}
+
+.stat-info p {
+    font-size: 0.9rem;
+    color: #6c757d;
+    margin: 0;
+    font-weight: 500;
+}
+
+/* Action Bar */
+.action-bar {
+    margin-bottom: 1.5rem;
+}
+
+.section-title {
+    color: var(--ferrecar-blue);
+    font-weight: 600;
+    margin-bottom: 0;
+}
+
+/* Filters Section */
+.filters-section {
+    margin-bottom: 2rem;
+}
+
+.filters-section .card {
+    border: none;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    border-radius: 12px;
+}
+
+.form-label {
+    font-weight: 500;
+    color: #495057;
+    margin-bottom: 0.5rem;
+}
+
+.input-group-text {
+    background-color: var(--light-gray);
+    border-color: var(--border-color);
+    color: #6c757d;
+}
+
+.form-control, .form-select {
+    border-color: var(--border-color);
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--ferrecar-green);
+    box-shadow: 0 0 0 0.2rem rgba(0, 212, 170, 0.25);
+}
+
+/* Sucursales Grid */
+.sucursales-grid {
+    margin-top: 2rem;
+}
+
+.sucursal-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+    border-top: 4px solid;
+    height: 100%;
+}
+
+.sucursal-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+}
+
+.sucursal-card.central {
+    border-top-color: var(--central-gold);
+}
+
+.sucursal-card.norte {
+    border-top-color: var(--norte-blue);
+}
+
+.sucursal-card.sur {
+    border-top-color: var(--sur-green);
+}
+
+.sucursal-card.oriente {
+    border-top-color: var(--oriente-orange);
+}
+
+/* Sucursal Header */
+.sucursal-header {
+    padding: 1.5rem;
+    background: linear-gradient(135deg, var(--light-gray) 0%, #e9ecef 100%);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.sucursal-info h4 {
+    margin: 0;
+    color: var(--text-dark);
+    font-weight: 600;
+    font-size: 1.2rem;
+}
+
+.sucursal-code {
+    font-family: 'Courier New', monospace;
+    background-color: var(--ferrecar-blue);
+    color: white;
+    padding: 0.25rem 0.5rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-top: 0.25rem;
+    display: inline-block;
+}
+
+.status-badge {
+    padding: 0.5rem 1rem;
+    border-radius: 25px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.status-badge.active {
+    background-color: rgba(40, 167, 69, 0.1);
+    color: var(--success-green);
+    border: 1px solid rgba(40, 167, 69, 0.3);
+}
+
+.status-badge.active i {
+    color: var(--success-green);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+/* Sucursal Body */
+.sucursal-body {
+    padding: 1.5rem;
+}
+
+.location-info {
+    margin-bottom: 1.5rem;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+    font-size: 0.9rem;
+}
+
+.info-item i {
+    color: var(--ferrecar-blue);
+    width: 16px;
+    text-align: center;
+}
+
+.info-item span {
+    color: #495057;
+}
+
+/* Sucursal Stats */
+.sucursal-stats {
+    background-color: var(--light-gray);
+    padding: 1rem;
+    border-radius: 8px;
+    margin-top: 1rem;
+}
+
+.stat-mini {
+    text-align: center;
+    padding: 0.5rem;
+}
+
+.stat-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--ferrecar-blue);
+    margin-bottom: 0.25rem;
+}
+
+.stat-label {
+    font-size: 0.75rem;
+    color: #6c757d;
+    font-weight: 500;
+}
+
+/* Sucursal Actions */
+.sucursal-actions {
+    padding: 1rem 1.5rem;
+    background-color: var(--light-gray);
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+}
+
+.sucursal-actions .btn {
+    flex: 1;
+    max-width: 50px;
+}
+
+/* Button Styles */
+.btn-primary {
+    background-color: var(--ferrecar-blue);
+    border-color: var(--ferrecar-blue);
+}
+
+.btn-primary:hover {
+    background-color: #1e3a6f;
+    border-color: #1e3a6f;
+}
+
+.btn-success {
+    background-color: var(--ferrecar-green);
+    border-color: var(--ferrecar-green);
+}
+
+.btn-success:hover {
+    background-color: #00b894;
+    border-color: #00b894;
+}
+
+.btn-warning {
+    background-color: var(--warning-orange);
+    border-color: var(--warning-orange);
+    color: #212529;
+}
+
+.btn-info {
+    background-color: var(--info-blue);
+    border-color: var(--info-blue);
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+    border-color: #6c757d;
+}
+
+/* Modal Styles */
+.modal-header {
+    background: linear-gradient(135deg, var(--ferrecar-blue) 0%, #1e3a6f 100%);
+    color: white;
+    border-bottom: none;
+}
+
+.modal-header .btn-close {
+    filter: invert(1);
+}
+
+.modal-title {
+    font-weight: 600;
+}
+
+.modal-body {
+    padding: 2rem;
+}
+
+.modal-footer {
+    border-top: 1px solid var(--border-color);
+    padding: 1rem 2rem;
+}
+
+/* Form Styles in Modal */
+.modal .form-control:focus, .modal .form-select:focus {
+    border-color: var(--ferrecar-green);
+    box-shadow: 0 0 0 0.2rem rgba(0, 212, 170, 0.25);
+}
+
+.form-check-input:checked {
+    background-color: var(--ferrecar-green);
+    border-color: var(--ferrecar-green);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .main-content {
+        padding: 1rem 0;
+    }
+    
+    .stat-card {
+        margin-bottom: 1rem;
+        height: auto;
+        flex-direction: column;
+        text-align: center;
+        padding: 1rem;
+    }
+    
+    .stat-icon {
+        margin-bottom: 0.5rem;
+    }
+    
+    .action-bar .row {
+        text-align: center;
+    }
+    
+    .action-bar .col-md-6:last-child {
+        margin-top: 1rem;
+    }
+    
+    .filters-section .row > div {
+        margin-bottom: 1rem;
+    }
+    
+    .sucursal-header {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+    
+    .sucursal-actions {
+        flex-wrap: wrap;
+    }
+    
+    .sucursal-actions .btn {
+        flex: 0 0 calc(50% - 0.25rem);
+        max-width: none;
+        margin-bottom: 0.5rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .header-title {
+        font-size: 1.25rem;
+    }
+    
+    .modal-dialog {
+        margin: 0.5rem;
+    }
+    
+    .modal-body {
+        padding: 1rem;
+    }
+    
+    .sucursal-card {
+        margin-bottom: 1.5rem;
+    }
+    
+    .stat-info h3 {
+        font-size: 1.5rem;
+    }
+    
+    .sucursal-header {
+        padding: 1rem;
+    }
+    
+    .sucursal-body {
+        padding: 1rem;
+    }
+}
+
+/* Loading States */
+.loading {
+    opacity: 0.6;
+    pointer-events: none;
+    position: relative;
+}
+
+.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border: 2px solid var(--ferrecar-green);
+    border-radius: 50%;
+    border-top-color: transparent;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Special Effects */
+.sucursal-card.central .sucursal-code {
+    background: linear-gradient(135deg, var(--central-gold), #e6c200);
+}
+
+.sucursal-card.norte .sucursal-code {
+    background: linear-gradient(135deg, var(--norte-blue), #357abd);
+}
+
+.sucursal-card.sur .sucursal-code {
+    background: linear-gradient(135deg, var(--sur-green), #00b894);
+}
+
+.sucursal-card.oriente .sucursal-code {
+    background: linear-gradient(135deg, var(--oriente-orange), #e67e22);
+}

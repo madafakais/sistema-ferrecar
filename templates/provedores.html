@@ -1,0 +1,818 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Proveedores - Sistema Ferrecar</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="{% static 'css/proveedores.css' %}" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container-fluid">
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center">
+                    <button class="btn btn-outline-light me-3" onclick="history.back()">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <h1 class="header-title mb-0">
+                        <i class="fas fa-truck me-2"></i>
+                        Gestión de Proveedores
+                    </h1>
+                </div>
+                <div class="d-flex align-items-center">
+                    <span class="me-3 text-light">
+                        <i class="fas fa-user-circle me-1"></i>
+                        Admin - Ferrecar
+                    </span>
+                    <button class="btn btn-outline-light">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Breadcrumb -->
+    <nav class="breadcrumb-nav">
+        <div class="container-fluid">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/dashboard/">Dashboard</a></li>
+                <li class="breadcrumb-item active">Gestión de Proveedores</li>
+            </ol>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container-fluid main-content">
+        <!-- Stats Section -->
+        <div class="stats-section">
+            <div class="row g-3">
+                <div class="col-md-3">
+                    <div class="stat-card total">
+                        <div class="stat-icon">
+                            <i class="fas fa-industry"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>15</h3>
+                            <p>Total Proveedores</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card active">
+                        <div class="stat-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>12</h3>
+                            <p>Activos</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card orders">
+                        <div class="stat-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>86</h3>
+                            <p>Órdenes Mes</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card rating">
+                        <div class="stat-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>4.2</h3>
+                            <p>Calificación Prom.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Bar -->
+        <div class="action-bar">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h3 class="section-title">
+                        <i class="fas fa-address-book me-2"></i>
+                        Directorio de Proveedores
+                    </h3>
+                </div>
+                <div class="col-md-6 text-end">
+                    <button class="btn btn-success me-2" data-bs-toggle="modal" data-bs-target="#nuevoProveedorModal">
+                        <i class="fas fa-plus me-2"></i>
+                        Nuevo Proveedor
+                    </button>
+                    <button class="btn btn-info me-2" onclick="exportarProveedores()">
+                        <i class="fas fa-file-export me-2"></i>
+                        Exportar Lista
+                    </button>
+                    <button class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#evaluacionModal">
+                        <i class="fas fa-chart-line me-2"></i>
+                        Evaluaciones
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filters Section -->
+        <div class="filters-section">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-3">
+                            <label class="form-label">Buscar Proveedor</label>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="fas fa-search"></i>
+                                </span>
+                                <input type="text" class="form-control" placeholder="Nombre o RUT..." id="searchProveedor">
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">Estado</label>
+                            <select class="form-select" id="filterEstado">
+                                <option value="">Todos</option>
+                                <option value="activo">Activo</option>
+                                <option value="inactivo">Inactivo</option>
+                                <option value="suspendido">Suspendido</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">Tipo</label>
+                            <select class="form-select" id="filterTipo">
+                                <option value="">Todos</option>
+                                <option value="nacional">Nacional</option>
+                                <option value="internacional">Internacional</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">Calificación</label>
+                            <select class="form-select" id="filterCalificacion">
+                                <option value="">Todas</option>
+                                <option value="5">5 Estrellas</option>
+                                <option value="4">4+ Estrellas</option>
+                                <option value="3">3+ Estrellas</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3 d-flex align-items-end gap-2">
+                            <button class="btn btn-primary">
+                                <i class="fas fa-filter me-1"></i>
+                                Filtrar
+                            </button>
+                            <button class="btn btn-secondary">
+                                <i class="fas fa-times me-1"></i>
+                                Limpiar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Proveedores Grid -->
+        <div class="proveedores-grid">
+            <div class="row g-4">
+                <!-- Proveedor 1 -->
+                <div class="col-lg-6">
+                    <div class="proveedor-card premium">
+                        <div class="proveedor-header">
+                            <div class="proveedor-avatar">
+                                <i class="fas fa-industry"></i>
+                            </div>
+                            <div class="proveedor-info">
+                                <h4>Aceros del Norte SpA</h4>
+                                <span class="proveedor-rut">RUT: 76.123.456-7</span>
+                                <div class="rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <span class="rating-text">5.0</span>
+                                </div>
+                            </div>
+                            <div class="status-badges">
+                                <span class="status-badge premium">
+                                    <i class="fas fa-crown"></i>
+                                    Premium
+                                </span>
+                                <span class="status-badge active">
+                                    <i class="fas fa-circle"></i>
+                                    Activo
+                                </span>
+                            </div>
+                        </div>
+                        <div class="proveedor-body">
+                            <div class="contact-info">
+                                <div class="contact-item">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span>Av. Industrial 1234, Antofagasta</span>
+                                </div>
+                                <div class="contact-item">
+                                    <i class="fas fa-phone"></i>
+                                    <span>+56 55 2345 6789</span>
+                                </div>
+                                <div class="contact-item">
+                                    <i class="fas fa-envelope"></i>
+                                    <span>ventas@acerosdelnorte.cl</span>
+                                </div>
+                                <div class="contact-item">
+                                    <i class="fas fa-user-tie"></i>
+                                    <span>Carlos Méndez - Gerente Comercial</span>
+                                </div>
+                            </div>
+                            <div class="proveedor-stats">
+                                <div class="row g-2">
+                                    <div class="col-4">
+                                        <div class="stat-mini">
+                                            <div class="stat-value">245</div>
+                                            <div class="stat-label">Productos</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-4">
+                                        <div class="stat-mini">
+                                            <div class="stat-value">18</div>
+                                            <div class="stat-label">Órdenes</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-4">
+                                        <div class="stat-mini">
+                                            <div class="stat-value">3 años</div>
+                                            <div class="stat-label">Relación</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="specialties">
+                                <span class="specialty-tag">Aceros Estructurales</span>
+                                <span class="specialty-tag">Perfiles</span>
+                                <span class="specialty-tag">Barras</span>
+                            </div>
+                        </div>
+                        <div class="proveedor-actions">
+                            <button class="btn btn-primary btn-sm" title="Ver Perfil">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <button class="btn btn-warning btn-sm" title="Editar">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-info btn-sm" title="Productos">
+                                <i class="fas fa-boxes"></i>
+                            </button>
+                            <button class="btn btn-success btn-sm" title="Nueva Orden">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                            <button class="btn btn-secondary btn-sm" title="Contactar">
+                                <i class="fas fa-phone"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Proveedor 2 -->
+                <div class="col-lg-6">
+                    <div class="proveedor-card standard">
+                        <div class="proveedor-header">
+                            <div class="proveedor-avatar">
+                                <i class="fas fa-tools"></i>
+                            </div>
+                            <div class="proveedor-info">
+                                <h4>Ferretería Central Ltda</h4>
+                                <span class="proveedor-rut">RUT: 96.234.567-8</span>
+                                <div class="rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <span class="rating-text">4.2</span>
+                                </div>
+                            </div>
+                            <div class="status-badges">
+                                <span class="status-badge standard">
+                                    <i class="fas fa-certificate"></i>
+                                    Estándar
+                                </span>
+                                <span class="status-badge active">
+                                    <i class="fas fa-circle"></i>
+                                    Activo
+                                </span>
+                            </div>
+                        </div>
+                        <div class="proveedor-body">
+                            <div class="contact-info">
+                                <div class="contact-item">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span>Calle Central 567, Santiago</span>
+                                </div>
+                                <div class="contact-item">
+                                    <i class="fas fa-phone"></i>
+                                    <span>+56 2 2876 5432</span>
+                                </div>
+                                <div class="contact-item">
+                                    <i class="fas fa-envelope"></i>
+                                    <span>compras@ferretericentral.cl</span>
+                                </div>
+                                <div class="contact-item">
+                                    <i class="fas fa-user-tie"></i>
+                                    <span>María González - Ejecutiva Ventas</span>
+                                </div>
+                            </div>
+                            <div class="proveedor-stats">
+                                <div class="row g-2">
+                                    <div class="col-4">
+                                        <div class="stat-mini">
+                                            <div class="stat-value">89</div>
+                                            <div class="stat-label">Productos</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-4">
+                                        <div class="stat-mini">
+                                            <div class="stat-value">12</div>
+                                            <div class="stat-label">Órdenes</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-4">
+                                        <div class="stat-mini">
+                                            <div class="stat-value">1 año</div>
+                                            <div class="stat-label">Relación</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="specialties">
+                                <span class="specialty-tag">Tornillería</span>
+                                <span class="specialty-tag">Herrajes</span>
+                                <span class="specialty-tag">Herramientas</span>
+                            </div>
+                        </div>
+                        <div class="proveedor-actions">
+                            <button class="btn btn-primary btn-sm" title="Ver Perfil">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <button class="btn btn-warning btn-sm" title="Editar">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-info btn-sm" title="Productos">
+                                <i class="fas fa-boxes"></i>
+                            </button>
+                            <button class="btn btn-success btn-sm" title="Nueva Orden">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                            <button class="btn btn-secondary btn-sm" title="Contactar">
+                                <i class="fas fa-phone"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Proveedor 3 -->
+                <div class="col-lg-6">
+                    <div class="proveedor-card standard">
+                        <div class="proveedor-header">
+                            <div class="proveedor-avatar">
+                                <i class="fas fa-hammer"></i>
+                            </div>
+                            <div class="proveedor-info">
+                                <h4>Metales del Sur S.A.</h4>
+                                <span class="proveedor-rut">RUT: 88.345.678-9</span>
+                                <div class="rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <span class="rating-text">3.8</span>
+                                </div>
+                            </div>
+                            <div class="status-badges">
+                                <span class="status-badge standard">
+                                    <i class="fas fa-certificate"></i>
+                                    Estándar
+                                </span>
+                                <span class="status-badge warning">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                    Revisión
+                                </span>
+                            </div>
+                        </div>
+                        <div class="proveedor-body">
+                            <div class="contact-info">
+                                <div class="contact-item">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span>Av. Sur 890, Concepción</span>
+                                </div>
+                                <div class="contact-item">
+                                    <i class="fas fa-phone"></i>
+                                    <span>+56 41 2654 3210</span>
+                                </div>
+                                <div class="contact-item">
+                                    <i class="fas fa-envelope"></i>
+                                    <span>info@metalesdelsur.cl</span>
+                                </div>
+                                <div class="contact-item">
+                                    <i class="fas fa-user-tie"></i>
+                                    <span>Pedro Ramírez - Jefe Ventas</span>
+                                </div>
+                            </div>
+                            <div class="proveedor-stats">
+                                <div class="row g-2">
+                                    <div class="col-4">
+                                        <div class="stat-mini">
+                                            <div class="stat-value">156</div>
+                                            <div class="stat-label">Productos</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-4">
+                                        <div class="stat-mini">
+                                            <div class="stat-value">8</div>
+                                            <div class="stat-label">Órdenes</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-4">
+                                        <div class="stat-mini">
+                                            <div class="stat-value">2 años</div>
+                                            <div class="stat-label">Relación</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="specialties">
+                                <span class="specialty-tag">Soldadura</span>
+                                <span class="specialty-tag">Metales</span>
+                                <span class="specialty-tag">Electrodos</span>
+                            </div>
+                        </div>
+                        <div class="proveedor-actions">
+                            <button class="btn btn-primary btn-sm" title="Ver Perfil">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <button class="btn btn-warning btn-sm" title="Editar">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-info btn-sm" title="Productos">
+                                <i class="fas fa-boxes"></i>
+                            </button>
+                            <button class="btn btn-danger btn-sm" title="Evaluar">
+                                <i class="fas fa-star"></i>
+                            </button>
+                            <button class="btn btn-secondary btn-sm" title="Contactar">
+                                <i class="fas fa-phone"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Proveedor 4 -->
+                <div class="col-lg-6">
+                    <div class="proveedor-card inactive">
+                        <div class="proveedor-header">
+                            <div class="proveedor-avatar">
+                                <i class="fas fa-cog"></i>
+                            </div>
+                            <div class="proveedor-info">
+                                <h4>Importadora TecnoFerr</h4>
+                                <span class="proveedor-rut">RUT: 77.456.789-0</span>
+                                <div class="rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <span class="rating-text">2.5</span>
+                                </div>
+                            </div>
+                            <div class="status-badges">
+                                <span class="status-badge international">
+                                    <i class="fas fa-globe"></i>
+                                    Internacional
+                                </span>
+                                <span class="status-badge inactive">
+                                    <i class="fas fa-pause-circle"></i>
+                                    Inactivo
+                                </span>
+                            </div>
+                        </div>
+                        <div class="proveedor-body">
+                            <div class="contact-info">
+                                <div class="contact-item">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span>Av. Importadores 123, Valparaíso</span>
+                                </div>
+                                <div class="contact-item">
+                                    <i class="fas fa-phone"></i>
+                                    <span>+56 32 2987 6543</span>
+                                </div>
+                                <div class="contact-item">
+                                    <i class="fas fa-envelope"></i>
+                                    <span>contacto@tecnoferr.cl</span>
+                                </div>
+                                <div class="contact-item">
+                                    <i class="fas fa-user-tie"></i>
+                                    <span>Ana Torres - Representante</span>
+                                </div>
+                            </div>
+                            <div class="proveedor-stats">
+                                <div class="row g-2">
+                                    <div class="col-4">
+                                        <div class="stat-mini">
+                                            <div class="stat-value">45</div>
+                                            <div class="stat-label">Productos</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-4">
+                                        <div class="stat-mini">
+                                            <div class="stat-value">2</div>
+                                            <div class="stat-label">Órdenes</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-4">
+                                        <div class="stat-mini">
+                                            <div class="stat-value">6 meses</div>
+                                            <div class="stat-label">Relación</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="specialties">
+                                <span class="specialty-tag">Importación</span>
+                                <span class="specialty-tag">Maquinaria</span>
+                            </div>
+                        </div>
+                        <div class="proveedor-actions">
+                            <button class="btn btn-primary btn-sm" title="Ver Perfil">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <button class="btn btn-warning btn-sm" title="Editar">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-success btn-sm" title="Reactivar">
+                                <i class="fas fa-play-circle"></i>
+                            </button>
+                            <button class="btn btn-danger btn-sm" title="Eliminar">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Nuevo Proveedor -->
+    <div class="modal fade" id="nuevoProveedorModal" tabindex="-1">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fas fa-plus-circle me-2"></i>
+                        Registrar Nuevo Proveedor
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="row g-3">
+                            <!-- Información de la Empresa -->
+                            <div class="col-12">
+                                <h6 class="section-header">Información de la Empresa</h6>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Razón Social *</label>
+                                <input type="text" class="form-control" placeholder="Ej: Aceros del Norte SpA">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">RUT *</label>
+                                <input type="text" class="form-control" placeholder="76.123.456-7">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Tipo de Proveedor</label>
+                                <select class="form-select">
+                                    <option value="nacional">Nacional</option>
+                                    <option value="internacional">Internacional</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Giro Comercial</label>
+                                <input type="text" class="form-control" placeholder="Venta de aceros y metales">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Sitio Web</label>
+                                <input type="url" class="form-control" placeholder="https://www.proveedor.cl">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Años en el Mercado</label>
+                                <input type="number" class="form-control" placeholder="10">
+                            </div>
+
+                            <!-- Información de Contacto -->
+                            <div class="col-12 mt-4">
+                                <h6 class="section-header">Información de Contacto</h6>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Dirección *</label>
+                                <input type="text" class="form-control" placeholder="Av. Industrial 1234">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Ciudad *</label>
+                                <input type="text" class="form-control" placeholder="Santiago">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Región *</label>
+                                <select class="form-select">
+                                    <option value="">Seleccionar región...</option>
+                                    <option value="metropolitana">Metropolitana</option>
+                                    <option value="valparaiso">Valparaíso</option>
+                                    <option value="biobio">Biobío</option>
+                                    <option value="antofagasta">Antofagasta</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Teléfono Principal *</label>
+                                <input type="tel" class="form-control" placeholder="+56 2 2345 6789">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Email Principal *</label>
+                                <input type="email" class="form-control" placeholder="ventas@proveedor.cl">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Teléfono Alternativo</label>
+                                <input type="tel" class="form-control" placeholder="+56 9 8765 4321">
+                            </div>
+
+                            <!-- Contacto Comercial -->
+                            <div class="col-12 mt-4">
+                                <h6 class="section-header">Contacto Comercial</h6>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Nombre Contacto *</label>
+                                <input type="text" class="form-control" placeholder="Carlos Méndez">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Cargo</label>
+                                <input type="text" class="form-control" placeholder="Gerente Comercial">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Email Contacto</label>
+                                <input type="email" class="form-control" placeholder="carlos@proveedor.cl">
+                            </div>
+
+                            <!-- Términos Comerciales -->
+                            <div class="col-12 mt-4">
+                                <h6 class="section-header">Términos Comerciales</h6>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Días de Pago</label>
+                                <input type="number" class="form-control" placeholder="30">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Descuento (%)</label>
+                                <input type="number" class="form-control" placeholder="5" step="0.1">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Moneda</label>
+                                <select class="form-select">
+                                    <option value="CLP">Pesos Chilenos</option>
+                                    <option value="USD">Dólar Americano</option>
+                                    <option value="EUR">Euro</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Tiempo Entrega (días)</label>
+                                <input type="number" class="form-control" placeholder="7">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Especialidades</label>
+                                <input type="text" class="form-control" placeholder="Ej: Aceros, Perfiles, Barras (separados por comas)">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Observaciones</label>
+                                <textarea class="form-control" rows="3" placeholder="Comentarios adicionales sobre el proveedor..."></textarea>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="fas fa-times me-1"></i>
+                        Cancelar
+                    </button>
+                    <button type="button" class="btn btn-warning">
+                        <i class="fas fa-save me-1"></i>
+                        Guardar Borrador
+                    </button>
+                    <button type="button" class="btn btn-success">
+                        <i class="fas fa-check me-1"></i>
+                        Registrar Proveedor
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Evaluaciones -->
+    <div class="modal fade" id="evaluacionModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fas fa-chart-line me-2"></i>
+                        Evaluación de Proveedores
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="evaluation-summary">
+                        <div class="row g-3">
+                            <div class="col-md-3">
+                                <div class="eval-card">
+                                    <h3>4.2</h3>
+                                    <p>Promedio General</p>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="eval-card">
+                                    <h3>85%</h3>
+                                    <p>Entregas a Tiempo</p>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="eval-card">
+                                    <h3>92%</h3>
+                                    <p>Calidad Productos</p>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="eval-card">
+                                    <h3>78%</h3>
+                                    <p>Atención al Cliente</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <button type="button" class="btn btn-primary">
+                        <i class="fas fa-download me-1"></i>
+                        Exportar Reporte
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script>
+        // Exportar proveedores
+        function exportarProveedores() {
+            alert('Función de exportación en desarrollo...');
+        }
+
+        // Filtrar proveedores
+        document.getElementById('searchProveedor').addEventListener('input', function() {
+            console.log('Filtrar por:', this.value);
+        });
+
+        // Manejar acciones de proveedores
+        document.querySelectorAll('.proveedor-actions .btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const action = this.getAttribute('title');
+                const proveedor = this.closest('.proveedor-card').querySelector('h4').textContent.trim();
+                console.log('Acción:', action, 'Proveedor:', proveedor);
+            });
+        });
+
+        // Calcular descuento automáticamente
+        document.addEventListener('DOMContentLoaded', function() {
+            const diasPago = document.querySelector('input[placeholder="30"]');
+            const descuento = document.querySelector('input[placeholder="5"]');
+
+            if (diasPago) {
+                diasPago.addEventListener('change', function() {
+                    if (this.value <= 15 && descuento) {
+                        descuento.value = '5';
+                    } else if (this.value <= 30 && descuento) {
+                        descuento.value = '3';
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

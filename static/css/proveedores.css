@@ -1,0 +1,685 @@
+/* Gestión de Proveedores - Sistema Ferrecar */
+
+/* Variables CSS */
+:root {
+    --ferrecar-green: #00d4aa;
+    --ferrecar-blue: #2c5aa0;
+    --premium-gold: #ffd700;
+    --standard-blue: #17a2b8;
+    --international-purple: #6f42c1;
+    --warning-orange: #ffc107;
+    --danger-red: #dc3545;
+    --success-green: #28a745;
+    --inactive-gray: #6c757d;
+    --light-gray: #f8f9fa;
+    --border-color: #dee2e6;
+    --text-dark: #2c3e50;
+    --star-gold: #ffc107;
+}
+
+/* Base Styles */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f5f6fa;
+    margin: 0;
+    padding: 0;
+}
+
+/* Header Styles */
+.header {
+    background: linear-gradient(135deg, var(--ferrecar-blue) 0%, #1e3a6f 100%);
+    color: white;
+    padding: 1rem 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.header-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+/* Breadcrumb Navigation */
+.breadcrumb-nav {
+    background-color: white;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.breadcrumb {
+    margin-bottom: 0;
+}
+
+.breadcrumb-item a {
+    color: var(--ferrecar-blue);
+    text-decoration: none;
+}
+
+.breadcrumb-item a:hover {
+    text-decoration: underline;
+}
+
+/* Main Content */
+.main-content {
+    padding: 2rem 0;
+}
+
+/* Stats Section */
+.stats-section {
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background: white;
+    border-radius: 15px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    border-left: 5px solid;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    height: 100px;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.stat-card.total {
+    border-left-color: var(--ferrecar-blue);
+}
+
+.stat-card.active {
+    border-left-color: var(--success-green);
+}
+
+.stat-card.orders {
+    border-left-color: var(--warning-orange);
+}
+
+.stat-card.rating {
+    border-left-color: var(--star-gold);
+}
+
+.stat-icon {
+    font-size: 2.5rem;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.stat-card.total .stat-icon {
+    background: linear-gradient(135deg, var(--ferrecar-blue), #1e3a6f);
+}
+
+.stat-card.active .stat-icon {
+    background: linear-gradient(135deg, var(--success-green), #1e7e34);
+}
+
+.stat-card.orders .stat-icon {
+    background: linear-gradient(135deg, var(--warning-orange), #e0a800);
+}
+
+.stat-card.rating .stat-icon {
+    background: linear-gradient(135deg, var(--star-gold), #e6ac00);
+}
+
+.stat-info h3 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 0;
+    color: var(--text-dark);
+}
+
+.stat-info p {
+    font-size: 0.9rem;
+    color: #6c757d;
+    margin: 0;
+    font-weight: 500;
+}
+
+/* Action Bar */
+.action-bar {
+    margin-bottom: 1.5rem;
+}
+
+.section-title {
+    color: var(--ferrecar-blue);
+    font-weight: 600;
+    margin-bottom: 0;
+}
+
+/* Filters Section */
+.filters-section {
+    margin-bottom: 2rem;
+}
+
+.filters-section .card {
+    border: none;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    border-radius: 12px;
+}
+
+.form-label {
+    font-weight: 500;
+    color: #495057;
+    margin-bottom: 0.5rem;
+}
+
+.input-group-text {
+    background-color: var(--light-gray);
+    border-color: var(--border-color);
+    color: #6c757d;
+}
+
+.form-control, .form-select {
+    border-color: var(--border-color);
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--ferrecar-green);
+    box-shadow: 0 0 0 0.2rem rgba(0, 212, 170, 0.25);
+}
+
+/* Proveedores Grid */
+.proveedores-grid {
+    margin-top: 2rem;
+}
+
+.proveedor-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+    border-top: 4px solid;
+    height: 100%;
+}
+
+.proveedor-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+}
+
+.proveedor-card.premium {
+    border-top-color: var(--premium-gold);
+}
+
+.proveedor-card.standard {
+    border-top-color: var(--standard-blue);
+}
+
+.proveedor-card.inactive {
+    border-top-color: var(--inactive-gray);
+    opacity: 0.8;
+}
+
+/* Proveedor Header */
+.proveedor-header {
+    padding: 1.5rem;
+    background: linear-gradient(135deg, var(--light-gray) 0%, #e9ecef 100%);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.proveedor-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: white;
+    flex-shrink: 0;
+}
+
+.proveedor-card.premium .proveedor-avatar {
+    background: linear-gradient(135deg, var(--premium-gold), #e6c200);
+}
+
+.proveedor-card.standard .proveedor-avatar {
+    background: linear-gradient(135deg, var(--standard-blue), #117a8b);
+}
+
+.proveedor-card.inactive .proveedor-avatar {
+    background: linear-gradient(135deg, var(--inactive-gray), #5a6268);
+}
+
+.proveedor-info {
+    flex-grow: 1;
+}
+
+.proveedor-info h4 {
+    margin: 0 0 0.5rem 0;
+    color: var(--text-dark);
+    font-weight: 600;
+    font-size: 1.2rem;
+}
+
+.proveedor-rut {
+    font-family: 'Courier New', monospace;
+    background-color: var(--ferrecar-blue);
+    color: white;
+    padding: 0.25rem 0.5rem;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    display: inline-block;
+    margin-bottom: 0.5rem;
+}
+
+.rating {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.rating i {
+    color: var(--star-gold);
+    font-size: 0.9rem;
+}
+
+.rating i.far {
+    color: #dee2e6;
+}
+
+.rating-text {
+    margin-left: 0.5rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    font-size: 0.9rem;
+}
+
+.status-badges {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: flex-end;
+}
+
+.status-badge {
+    padding: 0.5rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+}
+
+.status-badge.premium {
+    background-color: rgba(255, 215, 0, 0.1);
+    color: var(--premium-gold);
+    border: 1px solid rgba(255, 215, 0, 0.3);
+}
+
+.status-badge.standard {
+    background-color: rgba(23, 162, 184, 0.1);
+    color: var(--standard-blue);
+    border: 1px solid rgba(23, 162, 184, 0.3);
+}
+
+.status-badge.international {
+    background-color: rgba(111, 66, 193, 0.1);
+    color: var(--international-purple);
+    border: 1px solid rgba(111, 66, 193, 0.3);
+}
+
+.status-badge.active {
+    background-color: rgba(40, 167, 69, 0.1);
+    color: var(--success-green);
+    border: 1px solid rgba(40, 167, 69, 0.3);
+}
+
+.status-badge.warning {
+    background-color: rgba(255, 193, 7, 0.1);
+    color: var(--warning-orange);
+    border: 1px solid rgba(255, 193, 7, 0.3);
+}
+
+.status-badge.inactive {
+    background-color: rgba(108, 117, 125, 0.1);
+    color: var(--inactive-gray);
+    border: 1px solid rgba(108, 117, 125, 0.3);
+}
+
+.status-badge.active i {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+/* Proveedor Body */
+.proveedor-body {
+    padding: 1.5rem;
+}
+
+.contact-info {
+    margin-bottom: 1.5rem;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+    font-size: 0.9rem;
+}
+
+.contact-item i {
+    color: var(--ferrecar-blue);
+    width: 16px;
+    text-align: center;
+}
+
+.contact-item span {
+    color: #495057;
+}
+
+/* Proveedor Stats */
+.proveedor-stats {
+    background-color: var(--light-gray);
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+}
+
+.stat-mini {
+    text-align: center;
+    padding: 0.5rem;
+}
+
+.stat-value {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--ferrecar-blue);
+    margin-bottom: 0.25rem;
+}
+
+.stat-label {
+    font-size: 0.75rem;
+    color: #6c757d;
+    font-weight: 500;
+}
+
+/* Specialties */
+.specialties {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.specialty-tag {
+    background-color: var(--ferrecar-green);
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 15px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+/* Proveedor Actions */
+.proveedor-actions {
+    padding: 1rem 1.5rem;
+    background-color: var(--light-gray);
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+}
+
+.proveedor-actions .btn {
+    flex: 1;
+    max-width: 50px;
+}
+
+/* Button Styles */
+.btn-primary {
+    background-color: var(--ferrecar-blue);
+    border-color: var(--ferrecar-blue);
+}
+
+.btn-primary:hover {
+    background-color: #1e3a6f;
+    border-color: #1e3a6f;
+}
+
+.btn-success {
+    background-color: var(--ferrecar-green);
+    border-color: var(--ferrecar-green);
+}
+
+.btn-success:hover {
+    background-color: #00b894;
+    border-color: #00b894;
+}
+
+.btn-warning {
+    background-color: var(--warning-orange);
+    border-color: var(--warning-orange);
+    color: #212529;
+}
+
+.btn-info {
+    background-color: var(--standard-blue);
+    border-color: var(--standard-blue);
+}
+
+.btn-danger {
+    background-color: var(--danger-red);
+    border-color: var(--danger-red);
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+    border-color: #6c757d;
+}
+
+/* Modal Styles */
+.modal-header {
+    background: linear-gradient(135deg, var(--ferrecar-blue) 0%, #1e3a6f 100%);
+    color: white;
+    border-bottom: none;
+}
+
+.modal-header .btn-close {
+    filter: invert(1);
+}
+
+.modal-title {
+    font-weight: 600;
+}
+
+.modal-body {
+    padding: 2rem;
+}
+
+.modal-footer {
+    border-top: 1px solid var(--border-color);
+    padding: 1rem 2rem;
+}
+
+.section-header {
+    color: var(--ferrecar-blue);
+    font-weight: 600;
+    border-bottom: 2px solid var(--ferrecar-green);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+/* Form Styles in Modal */
+.modal .form-control:focus, .modal .form-select:focus {
+    border-color: var(--ferrecar-green);
+    box-shadow: 0 0 0 0.2rem rgba(0, 212, 170, 0.25);
+}
+
+/* Evaluation Modal */
+.evaluation-summary {
+    margin-bottom: 2rem;
+}
+
+.eval-card {
+    background: linear-gradient(135deg, var(--light-gray) 0%, #e9ecef 100%);
+    padding: 1.5rem;
+    border-radius: 10px;
+    text-align: center;
+    border-left: 4px solid var(--ferrecar-green);
+}
+
+.eval-card h3 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--ferrecar-blue);
+    margin-bottom: 0.5rem;
+}
+
+.eval-card p {
+    color: #6c757d;
+    margin: 0;
+    font-weight: 500;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .main-content {
+        padding: 1rem 0;
+    }
+    
+    .stat-card {
+        margin-bottom: 1rem;
+        height: auto;
+        flex-direction: column;
+        text-align: center;
+        padding: 1rem;
+    }
+    
+    .stat-icon {
+        margin-bottom: 0.5rem;
+    }
+    
+    .action-bar .row {
+        text-align: center;
+    }
+    
+    .action-bar .col-md-6:last-child {
+        margin-top: 1rem;
+    }
+    
+    .filters-section .row > div {
+        margin-bottom: 1rem;
+    }
+    
+    .proveedor-header {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+    
+    .status-badges {
+        align-items: center;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .proveedor-actions {
+        flex-wrap: wrap;
+    }
+    
+    .proveedor-actions .btn {
+        flex: 0 0 calc(50% - 0.25rem);
+        max-width: none;
+        margin-bottom: 0.5rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .header-title {
+        font-size: 1.25rem;
+    }
+    
+    .modal-dialog {
+        margin: 0.5rem;
+    }
+    
+    .modal-body {
+        padding: 1rem;
+    }
+    
+    .proveedor-card {
+        margin-bottom: 1.5rem;
+    }
+    
+    .stat-info h3 {
+        font-size: 1.5rem;
+    }
+    
+    .proveedor-header {
+        padding: 1rem;
+    }
+    
+    .proveedor-body {
+        padding: 1rem;
+    }
+    
+    .specialties {
+        justify-content: center;
+    }
+}
+
+/* Loading States */
+.loading {
+    opacity: 0.6;
+    pointer-events: none;
+    position: relative;
+}
+
+.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border: 2px solid var(--ferrecar-green);
+    border-radius: 50%;
+    border-top-color: transparent;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Special Effects */
+.proveedor-card:hover .proveedor-rut {
+    transform: scale(1.05);
+    transition: transform 0.2s ease;
+}
+
+.proveedor-card:hover .rating {
+    transform: scale(1.02);
+    transition: transform 0.2s ease;
+}
+
+.specialty-tag:hover {
+    background-color: var(--ferrecar-blue);
+    transform: scale(1.05);
+    transition: all 0.2s ease;
+}

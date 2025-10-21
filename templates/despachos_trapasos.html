@@ -1,0 +1,559 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Despachos y Traspasos - Sistema Ferrecar</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="{% static 'css/despachos_traspasos.css' %}" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container-fluid">
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center">
+                    <button class="btn btn-outline-light me-3" onclick="history.back()">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <h1 class="header-title mb-0">
+                        <i class="fas fa-truck me-2"></i>
+                        Despachos y Traspasos
+                    </h1>
+                </div>
+                <div class="d-flex align-items-center">
+                    <span class="me-3 text-light">
+                        <i class="fas fa-user-circle me-1"></i>
+                        Usuario - Ferrecar
+                    </span>
+                    <button class="btn btn-outline-light">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Breadcrumb -->
+    <nav class="breadcrumb-nav">
+        <div class="container-fluid">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/dashboard/">Dashboard</a></li>
+                <li class="breadcrumb-item active">Despachos y Traspasos</li>
+            </ol>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container-fluid main-content">
+        <!-- Stats Cards -->
+        <div class="stats-section">
+            <div class="row g-3">
+                <div class="col-md-3">
+                    <div class="stat-card pending">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>12</h3>
+                            <p>Pendientes</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card in-transit">
+                        <div class="stat-icon">
+                            <i class="fas fa-shipping-fast"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>8</h3>
+                            <p>En Tránsito</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card completed">
+                        <div class="stat-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>145</h3>
+                            <p>Completados</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card cancelled">
+                        <div class="stat-icon">
+                            <i class="fas fa-times-circle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>3</h3>
+                            <p>Cancelados</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Bar -->
+        <div class="action-bar">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h3 class="section-title">
+                        <i class="fas fa-exchange-alt me-2"></i>
+                        Historial de Traspasos
+                    </h3>
+                </div>
+                <div class="col-md-6 text-end">
+                    <button class="btn btn-success me-2" data-bs-toggle="modal" data-bs-target="#nuevoTraspasoModal">
+                        <i class="fas fa-plus me-2"></i>
+                        Nuevo Traspaso
+                    </button>
+                    <button class="btn btn-info" data-bs-toggle="modal" data-bs-target="#reporteModal">
+                        <i class="fas fa-file-export me-2"></i>
+                        Generar Reporte
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filters Section -->
+        <div class="filters-section">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-2">
+                            <label class="form-label">Número Traspaso</label>
+                            <input type="text" class="form-control" placeholder="TR001...">
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">Estado</label>
+                            <select class="form-select">
+                                <option value="">Todos</option>
+                                <option value="DRAFT">Borrador</option>
+                                <option value="PENDING">Pendiente</option>
+                                <option value="APPROVED">Aprobado</option>
+                                <option value="IN_TRANSIT">En Tránsito</option>
+                                <option value="RECEIVED">Recibido</option>
+                                <option value="CANCELLED">Cancelado</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">Sucursal Origen</label>
+                            <select class="form-select">
+                                <option value="">Todas</option>
+                                <option value="1">Central</option>
+                                <option value="2">Norte</option>
+                                <option value="3">Sur</option>
+                                <option value="4">Oriente</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">Sucursal Destino</label>
+                            <select class="form-select">
+                                <option value="">Todas</option>
+                                <option value="1">Central</option>
+                                <option value="2">Norte</option>
+                                <option value="3">Sur</option>
+                                <option value="4">Oriente</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">Fecha Desde</label>
+                            <input type="date" class="form-control">
+                        </div>
+                        <div class="col-md-2 d-flex align-items-end gap-2">
+                            <button class="btn btn-primary">
+                                <i class="fas fa-search me-1"></i>
+                                Buscar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Traspasos Table -->
+        <div class="table-section">
+            <div class="card">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Nº Traspaso</th>
+                                    <th>Fecha</th>
+                                    <th>Origen</th>
+                                    <th>Destino</th>
+                                    <th>Productos</th>
+                                    <th>Estado</th>
+                                    <th>Responsable</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <strong class="traspaso-number">TR-2025-001</strong>
+                                    </td>
+                                    <td>
+                                        <div class="date-info">
+                                            <div>17/10/2025</div>
+                                            <small class="text-muted">14:30</small>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="sucursal-info">
+                                            <i class="fas fa-store text-primary me-1"></i>
+                                            Central
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="sucursal-info">
+                                            <i class="fas fa-store text-success me-1"></i>
+                                            Norte
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-info">
+                                            <i class="fas fa-boxes me-1"></i>
+                                            5 productos
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <span class="status-badge status-in-transit">
+                                            <i class="fas fa-shipping-fast me-1"></i>
+                                            En Tránsito
+                                        </span>
+                                    </td>
+                                    <td>María González</td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn btn-sm btn-primary" title="Ver Detalles">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-success" title="Confirmar Recepción">
+                                                <i class="fas fa-check"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-info" title="Imprimir">
+                                                <i class="fas fa-print"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <strong class="traspaso-number">TR-2025-002</strong>
+                                    </td>
+                                    <td>
+                                        <div class="date-info">
+                                            <div>16/10/2025</div>
+                                            <small class="text-muted">09:15</small>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="sucursal-info">
+                                            <i class="fas fa-store text-primary me-1"></i>
+                                            Sur
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="sucursal-info">
+                                            <i class="fas fa-store text-success me-1"></i>
+                                            Oriente
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-info">
+                                            <i class="fas fa-boxes me-1"></i>
+                                            12 productos
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <span class="status-badge status-received">
+                                            <i class="fas fa-check-circle me-1"></i>
+                                            Recibido
+                                        </span>
+                                    </td>
+                                    <td>Pedro Ramírez</td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn btn-sm btn-primary" title="Ver Detalles">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-info" title="Imprimir">
+                                                <i class="fas fa-print"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <strong class="traspaso-number">TR-2025-003</strong>
+                                    </td>
+                                    <td>
+                                        <div class="date-info">
+                                            <div>15/10/2025</div>
+                                            <small class="text-muted">16:45</small>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="sucursal-info">
+                                            <i class="fas fa-store text-primary me-1"></i>
+                                            Norte
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="sucursal-info">
+                                            <i class="fas fa-store text-success me-1"></i>
+                                            Central
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-info">
+                                            <i class="fas fa-boxes me-1"></i>
+                                            8 productos
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <span class="status-badge status-pending">
+                                            <i class="fas fa-clock me-1"></i>
+                                            Pendiente
+                                        </span>
+                                    </td>
+                                    <td>Ana Torres</td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn btn-sm btn-primary" title="Ver Detalles">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-warning" title="Aprobar">
+                                                <i class="fas fa-thumbs-up"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-danger" title="Cancelar">
+                                                <i class="fas fa-times"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Nuevo Traspaso -->
+    <div class="modal fade" id="nuevoTraspasoModal" tabindex="-1">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fas fa-plus-circle me-2"></i>
+                        Crear Nuevo Traspaso
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-4">
+                                <label class="form-label">Sucursal Origen *</label>
+                                <select class="form-select">
+                                    <option value="">Seleccionar origen...</option>
+                                    <option value="1">Central</option>
+                                    <option value="2">Norte</option>
+                                    <option value="3">Sur</option>
+                                    <option value="4">Oriente</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Sucursal Destino *</label>
+                                <select class="form-select">
+                                    <option value="">Seleccionar destino...</option>
+                                    <option value="1">Central</option>
+                                    <option value="2">Norte</option>
+                                    <option value="3">Sur</option>
+                                    <option value="4">Oriente</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Fecha de Envío</label>
+                                <input type="date" class="form-control" value="2025-10-18">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Observaciones</label>
+                                <textarea class="form-control" rows="2" placeholder="Comentarios adicionales sobre el traspaso..."></textarea>
+                            </div>
+                        </div>
+
+                        <hr>
+
+                        <div class="products-section">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h6>Productos a Traspasar</h6>
+                                <button type="button" class="btn btn-sm btn-success" onclick="agregarProducto()">
+                                    <i class="fas fa-plus me-1"></i>
+                                    Agregar Producto
+                                </button>
+                            </div>
+
+                            <div class="table-responsive">
+                                <table class="table table-sm">
+                                    <thead>
+                                        <tr>
+                                            <th>Producto</th>
+                                            <th>Stock Origen</th>
+                                            <th>Cantidad</th>
+                                            <th>Unidad</th>
+                                            <th>Observaciones</th>
+                                            <th>Acciones</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="productosTable">
+                                        <tr>
+                                            <td>
+                                                <select class="form-select form-select-sm">
+                                                    <option value="">Seleccionar producto...</option>
+                                                    <option value="1">Tornillo 1/4" x 2"</option>
+                                                    <option value="2">Tuerca M8</option>
+                                                    <option value="3">Arandela Plana 8mm</option>
+                                                </select>
+                                            </td>
+                                            <td>
+                                                <span class="badge bg-info">150 unidades</span>
+                                            </td>
+                                            <td>
+                                                <input type="number" class="form-control form-control-sm" min="1" placeholder="0">
+                                            </td>
+                                            <td>
+                                                <span class="text-muted">Unidades</span>
+                                            </td>
+                                            <td>
+                                                <input type="text" class="form-control form-control-sm" placeholder="Opcional...">
+                                            </td>
+                                            <td>
+                                                <button type="button" class="btn btn-sm btn-danger" onclick="eliminarProducto(this)">
+                                                    <i class="fas fa-trash"></i>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="fas fa-times me-1"></i>
+                        Cancelar
+                    </button>
+                    <button type="button" class="btn btn-warning">
+                        <i class="fas fa-save me-1"></i>
+                        Guardar Borrador
+                    </button>
+                    <button type="button" class="btn btn-success">
+                        <i class="fas fa-paper-plane me-1"></i>
+                        Crear y Enviar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Reporte -->
+    <div class="modal fade" id="reporteModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fas fa-file-export me-2"></i>
+                        Generar Reporte
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="mb-3">
+                            <label class="form-label">Período</label>
+                            <div class="row g-2">
+                                <div class="col-6">
+                                    <input type="date" class="form-control" placeholder="Desde">
+                                </div>
+                                <div class="col-6">
+                                    <input type="date" class="form-control" placeholder="Hasta">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Estado</label>
+                            <select class="form-select">
+                                <option value="">Todos los estados</option>
+                                <option value="PENDING">Pendientes</option>
+                                <option value="IN_TRANSIT">En Tránsito</option>
+                                <option value="RECEIVED">Recibidos</option>
+                                <option value="CANCELLED">Cancelados</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Formato</label>
+                            <select class="form-select">
+                                <option value="pdf">PDF</option>
+                                <option value="excel">Excel</option>
+                                <option value="csv">CSV</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        Cancelar
+                    </button>
+                    <button type="button" class="btn btn-primary">
+                        <i class="fas fa-download me-1"></i>
+                        Generar Reporte
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script>
+        function agregarProducto() {
+            const tbody = document.getElementById('productosTable');
+            const newRow = tbody.children[0].cloneNode(true);
+            // Limpiar valores
+            newRow.querySelectorAll('input').forEach(input => input.value = '');
+            newRow.querySelectorAll('select').forEach(select => select.selectedIndex = 0);
+            tbody.appendChild(newRow);
+        }
+
+        function eliminarProducto(button) {
+            const tbody = document.getElementById('productosTable');
+            if (tbody.children.length > 1) {
+                button.closest('tr').remove();
+            } else {
+                alert('Debe mantener al menos un producto en el traspaso');
+            }
+        }
+
+        // Manejar botones de acción
+        document.querySelectorAll('.action-buttons .btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const action = this.getAttribute('title');
+                const traspasoNumber = this.closest('tr').querySelector('.traspaso-number').textContent;
+                console.log('Acción:', action, 'Traspaso:', traspasoNumber);
+            });
+        });
+    </script>
+</body>
+</html>

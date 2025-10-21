@@ -1,0 +1,693 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Productos - Sistema Ferrecar</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="{% static 'css/producto_catalogo.css' %}" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container-fluid">
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center">
+                    <button class="btn btn-outline-light me-3" onclick="history.back()">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <h1 class="header-title mb-0">
+                        <i class="fas fa-box-open me-2"></i>
+                        Catálogo de Productos
+                    </h1>
+                </div>
+                <div class="d-flex align-items-center">
+                    <span class="me-3 text-light">
+                        <i class="fas fa-user-circle me-1"></i>
+                        Usuario - Ferrecar
+                    </span>
+                    <button class="btn btn-outline-light">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Breadcrumb -->
+    <nav class="breadcrumb-nav">
+        <div class="container-fluid">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/dashboard/">Dashboard</a></li>
+                <li class="breadcrumb-item active">Catálogo de Productos</li>
+            </ol>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container-fluid main-content">
+        <!-- Stats Section -->
+        <div class="stats-section">
+            <div class="row g-3">
+                <div class="col-md-3">
+                    <div class="stat-card total">
+                        <div class="stat-icon">
+                            <i class="fas fa-cubes"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>1,250</h3>
+                            <p>Total Productos</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card active">
+                        <div class="stat-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>1,180</h3>
+                            <p>Activos</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card categories">
+                        <div class="stat-icon">
+                            <i class="fas fa-layer-group"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>25</h3>
+                            <p>Categorías</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card low-stock">
+                        <div class="stat-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>47</h3>
+                            <p>Stock Bajo</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Bar -->
+        <div class="action-bar">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h3 class="section-title">
+                        <i class="fas fa-list me-2"></i>
+                        Inventario de Productos
+                    </h3>
+                </div>
+                <div class="col-md-6 text-end">
+                    <button class="btn btn-success me-2" data-bs-toggle="modal" data-bs-target="#nuevoProductoModal">
+                        <i class="fas fa-plus me-2"></i>
+                        Nuevo Producto
+                    </button>
+                    <button class="btn btn-info me-2" onclick="exportarCatalogo()">
+                        <i class="fas fa-file-export me-2"></i>
+                        Exportar
+                    </button>
+                    <div class="btn-group">
+                        <button class="btn btn-secondary active" id="viewGrid" onclick="cambiarVista('grid')">
+                            <i class="fas fa-th"></i>
+                        </button>
+                        <button class="btn btn-secondary" id="viewList" onclick="cambiarVista('list')">
+                            <i class="fas fa-list"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filters Section -->
+        <div class="filters-section">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-3">
+                            <label class="form-label">Buscar Producto</label>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="fas fa-search"></i>
+                                </span>
+                                <input type="text" class="form-control" placeholder="Nombre, SKU o código..." id="searchProduct">
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">Familia</label>
+                            <select class="form-select" id="filterFamilia">
+                                <option value="">Todas las familias</option>
+                                <option value="tornillos">Tornillos</option>
+                                <option value="tuercas">Tuercas</option>
+                                <option value="arandelas">Arandelas</option>
+                                <option value="herrajes">Herrajes</option>
+                                <option value="herramientas">Herramientas</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">Proveedor</label>
+                            <select class="form-select" id="filterProveedor">
+                                <option value="">Todos</option>
+                                <option value="1">Aceros del Norte</option>
+                                <option value="2">Ferretería Central</option>
+                                <option value="3">Metales del Sur</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">Estado Stock</label>
+                            <select class="form-select" id="filterStock">
+                                <option value="">Todos</option>
+                                <option value="disponible">Disponible</option>
+                                <option value="bajo">Stock Bajo</option>
+                                <option value="agotado">Agotado</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3 d-flex align-items-end gap-2">
+                            <button class="btn btn-primary">
+                                <i class="fas fa-filter me-1"></i>
+                                Filtrar
+                            </button>
+                            <button class="btn btn-secondary">
+                                <i class="fas fa-times me-1"></i>
+                                Limpiar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Products Grid View -->
+        <div class="products-container" id="gridView">
+            <div class="row g-4">
+                <!-- Producto 1 -->
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://via.placeholder.com/200x150/e9ecef/6c757d?text=Tornillo" alt="Tornillo">
+                            <div class="product-badges">
+                                <span class="badge-stock disponible">
+                                    <i class="fas fa-check-circle"></i>
+                                    Disponible
+                                </span>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <div class="product-header">
+                                <h5 class="product-name">Tornillo Hexagonal 1/4" x 2"</h5>
+                                <span class="product-sku">SKU: TOR-001</span>
+                            </div>
+                            <div class="product-details">
+                                <div class="detail-item">
+                                    <span class="label">Familia:</span>
+                                    <span class="value">Tornillos</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="label">Unidad:</span>
+                                    <span class="value">Unidades</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="label">Stock Total:</span>
+                                    <span class="value">1,250 unidades</span>
+                                </div>
+                            </div>
+                            <div class="product-price">
+                                <span class="price">$850</span>
+                                <span class="unit">por unidad</span>
+                            </div>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-primary btn-sm" title="Ver Detalles">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <button class="btn btn-warning btn-sm" title="Editar">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-info btn-sm" title="Stock por Sucursal">
+                                <i class="fas fa-warehouse"></i>
+                            </button>
+                            <button class="btn btn-success btn-sm" title="Duplicar">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Producto 2 -->
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://via.placeholder.com/200x150/e9ecef/6c757d?text=Tuerca" alt="Tuerca">
+                            <div class="product-badges">
+                                <span class="badge-stock bajo">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                    Stock Bajo
+                                </span>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <div class="product-header">
+                                <h5 class="product-name">Tuerca Hexagonal M8</h5>
+                                <span class="product-sku">SKU: TUE-001</span>
+                            </div>
+                            <div class="product-details">
+                                <div class="detail-item">
+                                    <span class="label">Familia:</span>
+                                    <span class="value">Tuercas</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="label">Unidad:</span>
+                                    <span class="value">Unidades</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="label">Stock Total:</span>
+                                    <span class="value">45 unidades</span>
+                                </div>
+                            </div>
+                            <div class="product-price">
+                                <span class="price">$320</span>
+                                <span class="unit">por unidad</span>
+                            </div>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-primary btn-sm" title="Ver Detalles">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <button class="btn btn-warning btn-sm" title="Editar">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-info btn-sm" title="Stock por Sucursal">
+                                <i class="fas fa-warehouse"></i>
+                            </button>
+                            <button class="btn btn-danger btn-sm" title="Reabastecer">
+                                <i class="fas fa-plus-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Producto 3 -->
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://via.placeholder.com/200x150/e9ecef/6c757d?text=Arandela" alt="Arandela">
+                            <div class="product-badges">
+                                <span class="badge-stock disponible">
+                                    <i class="fas fa-check-circle"></i>
+                                    Disponible
+                                </span>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <div class="product-header">
+                                <h5 class="product-name">Arandela Plana 8mm</h5>
+                                <span class="product-sku">SKU: ARN-001</span>
+                            </div>
+                            <div class="product-details">
+                                <div class="detail-item">
+                                    <span class="label">Familia:</span>
+                                    <span class="value">Arandelas</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="label">Unidad:</span>
+                                    <span class="value">Unidades</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="label">Stock Total:</span>
+                                    <span class="value">890 unidades</span>
+                                </div>
+                            </div>
+                            <div class="product-price">
+                                <span class="price">$180</span>
+                                <span class="unit">por unidad</span>
+                            </div>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-primary btn-sm" title="Ver Detalles">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <button class="btn btn-warning btn-sm" title="Editar">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-info btn-sm" title="Stock por Sucursal">
+                                <i class="fas fa-warehouse"></i>
+                            </button>
+                            <button class="btn btn-success btn-sm" title="Duplicar">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Producto 4 -->
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://via.placeholder.com/200x150/e9ecef/6c757d?text=Herraje" alt="Herraje">
+                            <div class="product-badges">
+                                <span class="badge-stock agotado">
+                                    <i class="fas fa-times-circle"></i>
+                                    Agotado
+                                </span>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <div class="product-header">
+                                <h5 class="product-name">Bisagra Puerta 3"</h5>
+                                <span class="product-sku">SKU: HER-001</span>
+                            </div>
+                            <div class="product-details">
+                                <div class="detail-item">
+                                    <span class="label">Familia:</span>
+                                    <span class="value">Herrajes</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="label">Unidad:</span>
+                                    <span class="value">Pares</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="label">Stock Total:</span>
+                                    <span class="value">0 pares</span>
+                                </div>
+                            </div>
+                            <div class="product-price">
+                                <span class="price">$2,500</span>
+                                <span class="unit">por par</span>
+                            </div>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-primary btn-sm" title="Ver Detalles">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <button class="btn btn-warning btn-sm" title="Editar">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-danger btn-sm" title="Reabastecer Urgente">
+                                <i class="fas fa-exclamation-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Products List View (Hidden by default) -->
+        <div class="products-table d-none" id="listView">
+            <div class="card">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Producto</th>
+                                    <th>SKU</th>
+                                    <th>Familia</th>
+                                    <th>Proveedor</th>
+                                    <th>Stock Total</th>
+                                    <th>Precio</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div class="product-list-info">
+                                            <img src="https://via.placeholder.com/40x40/e9ecef/6c757d?text=T" alt="Producto" class="product-thumb">
+                                            <div>
+                                                <div class="product-name-small">Tornillo Hexagonal 1/4" x 2"</div>
+                                                <small class="text-muted">Unidades</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td><code>TOR-001</code></td>
+                                    <td>Tornillos</td>
+                                    <td>Aceros del Norte</td>
+                                    <td>1,250</td>
+                                    <td>$850</td>
+                                    <td>
+                                        <span class="badge-stock disponible">
+                                            <i class="fas fa-check-circle"></i>
+                                            Disponible
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn btn-sm btn-primary" title="Ver">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-warning" title="Editar">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="product-list-info">
+                                            <img src="https://via.placeholder.com/40x40/e9ecef/6c757d?text=T" alt="Producto" class="product-thumb">
+                                            <div>
+                                                <div class="product-name-small">Tuerca Hexagonal M8</div>
+                                                <small class="text-muted">Unidades</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td><code>TUE-001</code></td>
+                                    <td>Tuercas</td>
+                                    <td>Ferretería Central</td>
+                                    <td>45</td>
+                                    <td>$320</td>
+                                    <td>
+                                        <span class="badge-stock bajo">
+                                            <i class="fas fa-exclamation-triangle"></i>
+                                            Stock Bajo
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn btn-sm btn-primary" title="Ver">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-warning" title="Editar">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Nuevo Producto -->
+    <div class="modal fade" id="nuevoProductoModal" tabindex="-1">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fas fa-plus-circle me-2"></i>
+                        Crear Nuevo Producto
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="row g-3">
+                            <!-- Información Básica -->
+                            <div class="col-12">
+                                <h6 class="section-header">Información Básica</h6>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Nombre del Producto *</label>
+                                <input type="text" class="form-control" placeholder="Ej: Tornillo Phillips 2" x 3"">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">SKU *</label>
+                                <input type="text" class="form-control" placeholder="TOR-002">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Código de Barras</label>
+                                <input type="text" class="form-control" placeholder="1234567890123">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Familia de Producto *</label>
+                                <select class="form-select">
+                                    <option value="">Seleccionar familia...</option>
+                                    <option value="tornillos">Tornillos</option>
+                                    <option value="tuercas">Tuercas</option>
+                                    <option value="arandelas">Arandelas</option>
+                                    <option value="herrajes">Herrajes</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Proveedor Principal *</label>
+                                <select class="form-select">
+                                    <option value="">Seleccionar proveedor...</option>
+                                    <option value="1">Aceros del Norte</option>
+                                    <option value="2">Ferretería Central</option>
+                                    <option value="3">Metales del Sur</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Unidad de Medida *</label>
+                                <select class="form-select">
+                                    <option value="unidades">Unidades</option>
+                                    <option value="pares">Pares</option>
+                                    <option value="metros">Metros</option>
+                                    <option value="kilogramos">Kilogramos</option>
+                                    <option value="cajas">Cajas</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Descripción</label>
+                                <textarea class="form-control" rows="3" placeholder="Descripción detallada del producto..."></textarea>
+                            </div>
+
+                            <!-- Precios y Costos -->
+                            <div class="col-12 mt-4">
+                                <h6 class="section-header">Precios y Costos</h6>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Precio de Costo</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">$</span>
+                                    <input type="number" class="form-control" placeholder="0">
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Precio de Venta</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">$</span>
+                                    <input type="number" class="form-control" placeholder="0">
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Margen (%)</label>
+                                <div class="input-group">
+                                    <input type="number" class="form-control" placeholder="0" readonly>
+                                    <span class="input-group-text">%</span>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">IVA</label>
+                                <select class="form-select">
+                                    <option value="19">19%</option>
+                                    <option value="0">Exento</option>
+                                </select>
+                            </div>
+
+                            <!-- Stock y Límites -->
+                            <div class="col-12 mt-4">
+                                <h6 class="section-header">Control de Stock</h6>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Stock Mínimo</label>
+                                <input type="number" class="form-control" placeholder="10">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Stock Máximo</label>
+                                <input type="number" class="form-control" placeholder="1000">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Punto de Reorden</label>
+                                <input type="number" class="form-control" placeholder="50">
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="fas fa-times me-1"></i>
+                        Cancelar
+                    </button>
+                    <button type="button" class="btn btn-warning">
+                        <i class="fas fa-save me-1"></i>
+                        Guardar Borrador
+                    </button>
+                    <button type="button" class="btn btn-success">
+                        <i class="fas fa-check me-1"></i>
+                        Crear Producto
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script>
+        // Cambiar vista entre grid y lista
+        function cambiarVista(vista) {
+            const gridView = document.getElementById('gridView');
+            const listView = document.getElementById('listView');
+            const btnGrid = document.getElementById('viewGrid');
+            const btnList = document.getElementById('viewList');
+
+            if (vista === 'grid') {
+                gridView.classList.remove('d-none');
+                listView.classList.add('d-none');
+                btnGrid.classList.add('active');
+                btnList.classList.remove('active');
+            } else {
+                gridView.classList.add('d-none');
+                listView.classList.remove('d-none');
+                btnList.classList.add('active');
+                btnGrid.classList.remove('active');
+            }
+        }
+
+        // Exportar catálogo
+        function exportarCatalogo() {
+            alert('Función de exportación en desarrollo...');
+        }
+
+        // Filtrar productos
+        document.getElementById('searchProduct').addEventListener('input', function() {
+            console.log('Filtrar por:', this.value);
+        });
+
+        // Manejar acciones de productos
+        document.querySelectorAll('.product-actions .btn, .action-buttons .btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const action = this.getAttribute('title');
+                console.log('Acción:', action);
+            });
+        });
+
+        // Calcular margen automáticamente
+        document.addEventListener('DOMContentLoaded', function() {
+            const costInput = document.querySelector('input[placeholder="0"]:first-of-type');
+            const priceInput = document.querySelector('input[placeholder="0"]:nth-of-type(2)');
+            const marginInput = document.querySelector('input[readonly]');
+
+            function calcularMargen() {
+                const costo = parseFloat(costInput.value) || 0;
+                const precio = parseFloat(priceInput.value) || 0;
+                if (costo > 0 && precio > 0) {
+                    const margen = ((precio - costo) / costo * 100).toFixed(2);
+                    marginInput.value = margen;
+                }
+            }
+
+            if (costInput && priceInput) {
+                costInput.addEventListener('input', calcularMargen);
+                priceInput.addEventListener('input', calcularMargen);
+            }
+        });
+    </script>
+</body>
+</html>

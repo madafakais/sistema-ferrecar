@@ -1,0 +1,731 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centro de Reportes - Sistema Ferrecar</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="{% static 'css/reportes.css' %}" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container-fluid">
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center">
+                    <button class="btn btn-outline-light me-3" onclick="history.back()">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <h1 class="header-title mb-0">
+                        <i class="fas fa-chart-bar me-2"></i>
+                        Centro de Reportes
+                    </h1>
+                </div>
+                <div class="d-flex align-items-center">
+                    <span class="me-3 text-light">
+                        <i class="fas fa-user-circle me-1"></i>
+                        Admin - Ferrecar
+                    </span>
+                    <button class="btn btn-outline-light">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Breadcrumb -->
+    <nav class="breadcrumb-nav">
+        <div class="container-fluid">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/dashboard/">Dashboard</a></li>
+                <li class="breadcrumb-item active">Centro de Reportes</li>
+            </ol>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container-fluid main-content">
+        <!-- Quick Stats -->
+        <div class="quick-stats-section">
+            <div class="row g-3">
+                <div class="col-md-3">
+                    <div class="quick-stat-card reports">
+                        <div class="stat-icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>127</h3>
+                            <p>Reportes Generados</p>
+                            <small>Este mes</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="quick-stat-card downloads">
+                        <div class="stat-icon">
+                            <i class="fas fa-download"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>89</h3>
+                            <p>Descargas</p>
+                            <small>Esta semana</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="quick-stat-card automated">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>12</h3>
+                            <p>Programados</p>
+                            <small>Automáticos</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="quick-stat-card storage">
+                        <div class="stat-icon">
+                            <i class="fas fa-hdd"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>2.3 GB</h3>
+                            <p>Almacenados</p>
+                            <small>Total</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Report Categories -->
+        <div class="report-categories-section">
+            <div class="section-header">
+                <h3>
+                    <i class="fas fa-folder-open me-2"></i>
+                    Categorías de Reportes
+                </h3>
+                <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#customReportModal">
+                    <i class="fas fa-plus me-2"></i>
+                    Reporte Personalizado
+                </button>
+            </div>
+
+            <div class="row g-4">
+                <!-- Inventario Reports -->
+                <div class="col-lg-4">
+                    <div class="report-category-card inventario">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <i class="fas fa-boxes"></i>
+                            </div>
+                            <h4>Reportes de Inventario</h4>
+                        </div>
+                        <div class="category-body">
+                            <p>Análisis completo del estado de inventarios, stock y movimientos por sucursal.</p>
+                            <div class="report-list">
+                                <div class="report-item" onclick="generateReport('stock-actual')">
+                                    <i class="fas fa-warehouse"></i>
+                                    <span>Stock Actual por Sucursal</span>
+                                    <i class="fas fa-chevron-right"></i>
+                                </div>
+                                <div class="report-item" onclick="generateReport('stock-bajo')">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                    <span>Productos con Stock Bajo</span>
+                                    <i class="fas fa-chevron-right"></i>
+                                </div>
+                                <div class="report-item" onclick="generateReport('movimientos')">
+                                    <i class="fas fa-exchange-alt"></i>
+                                    <span>Movimientos de Inventario</span>
+                                    <i class="fas fa-chevron-right"></i>
+                                </div>
+                                <div class="report-item" onclick="generateReport('valorizado')">
+                                    <i class="fas fa-dollar-sign"></i>
+                                    <span>Inventario Valorizado</span>
+                                    <i class="fas fa-chevron-right"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Traspasos Reports -->
+                <div class="col-lg-4">
+                    <div class="report-category-card traspasos">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <i class="fas fa-truck"></i>
+                            </div>
+                            <h4>Reportes de Traspasos</h4>
+                        </div>
+                        <div class="category-body">
+                            <p>Seguimiento y análisis de traspasos entre sucursales, tiempos y eficiencia.</p>
+                            <div class="report-list">
+                                <div class="report-item" onclick="generateReport('traspasos-pendientes')">
+                                    <i class="fas fa-clock"></i>
+                                    <span>Traspasos Pendientes</span>
+                                    <i class="fas fa-chevron-right"></i>
+                                </div>
+                                <div class="report-item" onclick="generateReport('traspasos-completados')">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Traspasos Completados</span>
+                                    <i class="fas fa-chevron-right"></i>
+                                </div>
+                                <div class="report-item" onclick="generateReport('tiempos-entrega')">
+                                    <i class="fas fa-stopwatch"></i>
+                                    <span>Tiempos de Entrega</span>
+                                    <i class="fas fa-chevron-right"></i>
+                                </div>
+                                <div class="report-item" onclick="generateReport('eficiencia-rutas')">
+                                    <i class="fas fa-route"></i>
+                                    <span>Eficiencia por Rutas</span>
+                                    <i class="fas fa-chevron-right"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Financial Reports -->
+                <div class="col-lg-4">
+                    <div class="report-category-card financiero">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h4>Reportes Financieros</h4>
+                        </div>
+                        <div class="category-body">
+                            <p>Análisis financiero, costos, márgenes y rentabilidad por productos y sucursales.</p>
+                            <div class="report-list">
+                                <div class="report-item" onclick="generateReport('costos-inventario')">
+                                    <i class="fas fa-calculator"></i>
+                                    <span>Costos de Inventario</span>
+                                    <i class="fas fa-chevron-right"></i>
+                                </div>
+                                <div class="report-item" onclick="generateReport('margenes-productos')">
+                                    <i class="fas fa-percent"></i>
+                                    <span>Márgenes por Producto</span>
+                                    <i class="fas fa-chevron-right"></i>
+                                </div>
+                                <div class="report-item" onclick="generateReport('rentabilidad-sucursal')">
+                                    <i class="fas fa-chart-pie"></i>
+                                    <span>Rentabilidad por Sucursal</span>
+                                    <i class="fas fa-chevron-right"></i>
+                                </div>
+                                <div class="report-item" onclick="generateReport('gastos-operacionales')">
+                                    <i class="fas fa-receipt"></i>
+                                    <span>Gastos Operacionales</span>
+                                    <i class="fas fa-chevron-right"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Proveedores Reports -->
+                <div class="col-lg-4">
+                    <div class="report-category-card proveedores">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <i class="fas fa-handshake"></i>
+                            </div>
+                            <h4>Reportes de Proveedores</h4>
+                        </div>
+                        <div class="category-body">
+                            <p>Evaluación y desempeño de proveedores, órdenes de compra y calificaciones.</p>
+                            <div class="report-list">
+                                <div class="report-item" onclick="generateReport('evaluacion-proveedores')">
+                                    <i class="fas fa-star"></i>
+                                    <span>Evaluación de Proveedores</span>
+                                    <i class="fas fa-chevron-right"></i>
+                                </div>
+                                <div class="report-item" onclick="generateReport('ordenes-compra')">
+                                    <i class="fas fa-shopping-cart"></i>
+                                    <span>Órdenes de Compra</span>
+                                    <i class="fas fa-chevron-right"></i>
+                                </div>
+                                <div class="report-item" onclick="generateReport('tiempos-entrega-prov')">
+                                    <i class="fas fa-shipping-fast"></i>
+                                    <span>Tiempos de Entrega</span>
+                                    <i class="fas fa-chevron-right"></i>
+                                </div>
+                                <div class="report-item" onclick="generateReport('calidad-productos')">
+                                    <i class="fas fa-medal"></i>
+                                    <span>Calidad de Productos</span>
+                                    <i class="fas fa-chevron-right"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Operational Reports -->
+                <div class="col-lg-4">
+                    <div class="report-category-card operacional">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <i class="fas fa-cogs"></i>
+                            </div>
+                            <h4>Reportes Operacionales</h4>
+                        </div>
+                        <div class="category-body">
+                            <p>Análisis operacional, productividad, usuarios y actividades del sistema.</p>
+                            <div class="report-list">
+                                <div class="report-item" onclick="generateReport('actividad-usuarios')">
+                                    <i class="fas fa-users"></i>
+                                    <span>Actividad de Usuarios</span>
+                                    <i class="fas fa-chevron-right"></i>
+                                </div>
+                                <div class="report-item" onclick="generateReport('productividad-sucursal')">
+                                    <i class="fas fa-chart-bar"></i>
+                                    <span>Productividad por Sucursal</span>
+                                    <i class="fas fa-chevron-right"></i>
+                                </div>
+                                <div class="report-item" onclick="generateReport('auditoria-sistema')">
+                                    <i class="fas fa-shield-alt"></i>
+                                    <span>Auditoría del Sistema</span>
+                                    <i class="fas fa-chevron-right"></i>
+                                </div>
+                                <div class="report-item" onclick="generateReport('errores-sistema')">
+                                    <i class="fas fa-bug"></i>
+                                    <span>Errores del Sistema</span>
+                                    <i class="fas fa-chevron-right"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Executive Reports -->
+                <div class="col-lg-4">
+                    <div class="report-category-card ejecutivo">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <i class="fas fa-crown"></i>
+                            </div>
+                            <h4>Reportes Ejecutivos</h4>
+                        </div>
+                        <div class="category-body">
+                            <p>Resúmenes ejecutivos, KPIs principales y dashboards para toma de decisiones.</p>
+                            <div class="report-list">
+                                <div class="report-item" onclick="generateReport('dashboard-ejecutivo')">
+                                    <i class="fas fa-tachometer-alt"></i>
+                                    <span>Dashboard Ejecutivo</span>
+                                    <i class="fas fa-chevron-right"></i>
+                                </div>
+                                <div class="report-item" onclick="generateReport('kpis-principales')">
+                                    <i class="fas fa-bullseye"></i>
+                                    <span>KPIs Principales</span>
+                                    <i class="fas fa-chevron-right"></i>
+                                </div>
+                                <div class="report-item" onclick="generateReport('resumen-mensual')">
+                                    <i class="fas fa-calendar-alt"></i>
+                                    <span>Resumen Mensual</span>
+                                    <i class="fas fa-chevron-right"></i>
+                                </div>
+                                <div class="report-item" onclick="generateReport('tendencias-negocio')">
+                                    <i class="fas fa-trending-up"></i>
+                                    <span>Tendencias del Negocio</span>
+                                    <i class="fas fa-chevron-right"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Reports -->
+        <div class="recent-reports-section">
+            <div class="section-header">
+                <h3>
+                    <i class="fas fa-history me-2"></i>
+                    Reportes Recientes
+                </h3>
+                <button class="btn btn-outline-primary" onclick="viewAllReports()">
+                    <i class="fas fa-list me-2"></i>
+                    Ver Todos
+                </button>
+            </div>
+
+            <div class="card">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Reporte</th>
+                                    <th>Categoría</th>
+                                    <th>Generado por</th>
+                                    <th>Fecha</th>
+                                    <th>Tamaño</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div class="report-info">
+                                            <i class="fas fa-file-pdf text-danger"></i>
+                                            <div>
+                                                <div class="report-name">Stock Actual por Sucursal</div>
+                                                <small class="text-muted">Octubre 2025</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="category-tag inventario">
+                                            <i class="fas fa-boxes"></i>
+                                            Inventario
+                                        </span>
+                                    </td>
+                                    <td>Carlos Admin</td>
+                                    <td>
+                                        <div>18/10/2025</div>
+                                        <small class="text-muted">09:30</small>
+                                    </td>
+                                    <td>2.3 MB</td>
+                                    <td>
+                                        <span class="status-badge completed">
+                                            <i class="fas fa-check-circle"></i>
+                                            Completado
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn btn-sm btn-primary" title="Descargar" onclick="downloadReport('stock-actual-oct2025.pdf')">
+                                                <i class="fas fa-download"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-info" title="Vista Previa">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-secondary" title="Compartir">
+                                                <i class="fas fa-share-alt"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="report-info">
+                                            <i class="fas fa-file-excel text-success"></i>
+                                            <div>
+                                                <div class="report-name">Traspasos Completados</div>
+                                                <small class="text-muted">Septiembre 2025</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="category-tag traspasos">
+                                            <i class="fas fa-truck"></i>
+                                            Traspasos
+                                        </span>
+                                    </td>
+                                    <td>María González</td>
+                                    <td>
+                                        <div>17/10/2025</div>
+                                        <small class="text-muted">14:15</small>
+                                    </td>
+                                    <td>1.8 MB</td>
+                                    <td>
+                                        <span class="status-badge completed">
+                                            <i class="fas fa-check-circle"></i>
+                                            Completado
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn btn-sm btn-primary" title="Descargar">
+                                                <i class="fas fa-download"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-info" title="Vista Previa">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-secondary" title="Compartir">
+                                                <i class="fas fa-share-alt"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="report-info">
+                                            <i class="fas fa-file-alt text-warning"></i>
+                                            <div>
+                                                <div class="report-name">Dashboard Ejecutivo</div>
+                                                <small class="text-muted">Q3 2025</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="category-tag ejecutivo">
+                                            <i class="fas fa-crown"></i>
+                                            Ejecutivo
+                                        </span>
+                                    </td>
+                                    <td>Sistema</td>
+                                    <td>
+                                        <div>16/10/2025</div>
+                                        <small class="text-muted">06:00</small>
+                                    </td>
+                                    <td>5.2 MB</td>
+                                    <td>
+                                        <span class="status-badge processing">
+                                            <i class="fas fa-spinner fa-spin"></i>
+                                            Procesando
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn btn-sm btn-secondary" title="Cancelar">
+                                                <i class="fas fa-times"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Custom Report -->
+    <div class="modal fade" id="customReportModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fas fa-plus-circle me-2"></i>
+                        Crear Reporte Personalizado
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Nombre del Reporte *</label>
+                                <input type="text" class="form-control" placeholder="Ej: Análisis de Ventas Q4">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Categoría *</label>
+                                <select class="form-select">
+                                    <option value="">Seleccionar categoría...</option>
+                                    <option value="inventario">Inventario</option>
+                                    <option value="traspasos">Traspasos</option>
+                                    <option value="financiero">Financiero</option>
+                                    <option value="proveedores">Proveedores</option>
+                                    <option value="operacional">Operacional</option>
+                                    <option value="ejecutivo">Ejecutivo</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Período *</label>
+                                <select class="form-select">
+                                    <option value="diario">Diario</option>
+                                    <option value="semanal">Semanal</option>
+                                    <option value="mensual">Mensual</option>
+                                    <option value="trimestral">Trimestral</option>
+                                    <option value="anual">Anual</option>
+                                    <option value="personalizado">Personalizado</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Formato *</label>
+                                <select class="form-select">
+                                    <option value="pdf">PDF</option>
+                                    <option value="excel">Excel</option>
+                                    <option value="csv">CSV</option>
+                                    <option value="json">JSON</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Programación</label>
+                                <select class="form-select">
+                                    <option value="manual">Manual</option>
+                                    <option value="diario">Diario</option>
+                                    <option value="semanal">Semanal</option>
+                                    <option value="mensual">Mensual</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Sucursales</label>
+                                <div class="form-check-group">
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="checkbox" id="sucursal-todas" checked>
+                                        <label class="form-check-label" for="sucursal-todas">Todas</label>
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="checkbox" id="sucursal-central">
+                                        <label class="form-check-label" for="sucursal-central">Central</label>
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="checkbox" id="sucursal-norte">
+                                        <label class="form-check-label" for="sucursal-norte">Norte</label>
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="checkbox" id="sucursal-sur">
+                                        <label class="form-check-label" for="sucursal-sur">Sur</label>
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="checkbox" id="sucursal-oriente">
+                                        <label class="form-check-label" for="sucursal-oriente">Oriente</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Campos a Incluir</label>
+                                <textarea class="form-control" rows="3" placeholder="Describe los campos específicos que deseas incluir en el reporte..."></textarea>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Filtros Adicionales</label>
+                                <textarea class="form-control" rows="2" placeholder="Especifica filtros adicionales como rangos de fechas, productos específicos, etc..."></textarea>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="incluir-graficos">
+                                    <label class="form-check-label" for="incluir-graficos">
+                                        Incluir gráficos y visualizaciones
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="enviar-email">
+                                    <label class="form-check-label" for="enviar-email">
+                                        Enviar por email cuando esté listo
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="fas fa-times me-1"></i>
+                        Cancelar
+                    </button>
+                    <button type="button" class="btn btn-warning">
+                        <i class="fas fa-save me-1"></i>
+                        Guardar Plantilla
+                    </button>
+                    <button type="button" class="btn btn-success">
+                        <i class="fas fa-play me-1"></i>
+                        Generar Reporte
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script>
+        // Generate predefined reports
+        function generateReport(reportType) {
+            console.log('Generando reporte:', reportType);
+            // Simulamos progreso
+            showProgress(`Generando ${reportType}...`);
+            setTimeout(() => {
+                hideProgress();
+                alert(`Reporte ${reportType} generado exitosamente!`);
+            }, 2000);
+        }
+
+        // Download report
+        function downloadReport(filename) {
+            console.log('Descargando:', filename);
+            alert(`Descargando ${filename}...`);
+        }
+
+        // View all reports
+        function viewAllReports() {
+            alert('Navegando a la lista completa de reportes...');
+        }
+
+        // Show progress
+        function showProgress(message) {
+            const progressHtml = `
+                <div class="progress-overlay" id="progressOverlay">
+                    <div class="progress-content">
+                        <div class="spinner-border text-success" role="status">
+                            <span class="visually-hidden">Cargando...</span>
+                        </div>
+                        <p class="mt-3">${message}</p>
+                    </div>
+                </div>
+            `;
+            document.body.insertAdjacentHTML('beforeend', progressHtml);
+        }
+
+        // Hide progress
+        function hideProgress() {
+            const overlay = document.getElementById('progressOverlay');
+            if (overlay) {
+                overlay.remove();
+            }
+        }
+
+        // Handle checkbox interactions
+        document.addEventListener('DOMContentLoaded', function() {
+            const todasCheckbox = document.getElementById('sucursal-todas');
+            const otherCheckboxes = document.querySelectorAll('input[type="checkbox"]:not(#sucursal-todas)');
+
+            if (todasCheckbox) {
+                todasCheckbox.addEventListener('change', function() {
+                    otherCheckboxes.forEach(checkbox => {
+                        if (checkbox.id.startsWith('sucursal-')) {
+                            checkbox.checked = false;
+                            checkbox.disabled = this.checked;
+                        }
+                    });
+                });
+
+                otherCheckboxes.forEach(checkbox => {
+                    if (checkbox.id.startsWith('sucursal-')) {
+                        checkbox.addEventListener('change', function() {
+                            if (this.checked) {
+                                todasCheckbox.checked = false;
+                            }
+                        });
+                    }
+                });
+            }
+        });
+    </script>
+
+    <!-- CSS for progress overlay -->
+    <style>
+        .progress-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+        
+        .progress-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ferrecar - Sistema de Inventario</title>
+    {% load static %}
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+</head>
+<body>
+    <div class="container-fluid d-flex align-items-center justify-content-center min-vh-100">
+        <div class="login-container">
+            <div class="row g-0">
+                <!-- Panel Izquierdo -->
+                <div class="col-lg-7 left-panel">
+                    <!-- Logo y Título -->
+                    <div class="brand-section">
+                        <h1 class="brand-title">
+                            <i class="fas fa-warehouse me-3"></i>
+                            FERRECAR
+                        </h1>
+                        <p class="brand-subtitle">Sistema de Inventario y Traspasos</p>
+                    </div>
+                    
+                    <!-- Contenido de Bienvenida -->
+                    <div class="welcome-content">
+                        <h2>Bienvenido 👋</h2>
+                        <p>Accede para gestionar inventario, traspasos, reportes y administrar el sistema completo de tu ferretería.</p>
+                        
+                        <div class="features-list">
+                            <div class="feature-item">
+                                <i class="fas fa-boxes"></i>
+                                <span>Gestión de Inventario</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-exchange-alt"></i>
+                                <span>Control de Traspasos</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-chart-line"></i>
+                                <span>Reportes Detallados</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-users"></i>
+                                <span>Administración de Usuarios</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+                
+                <!-- Panel Derecho - Formulario de Login -->
+                <div class="col-lg-5 right-panel">
+                    <div class="login-form">
+                        <h3>Iniciar sesión</h3>
+                        
+                        <!-- Mensajes de Django -->
+                        {% if messages %}
+                            {% for message in messages %}
+                                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                                    {{ message }}
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                                </div>
+                            {% endfor %}
+                        {% endif %}
+                        
+                        <form method="post" action="{% url 'login' %}">
+                            {% csrf_token %}
+                            <div class="form-group">
+                                <label for="username">Usuario</label>
+                                <input type="text" class="form-control" id="username" name="username" 
+                                       placeholder="Ingresa tu nombre de usuario" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="password">Contraseña</label>
+                                <input type="password" class="form-control" id="password" name="password" 
+                                       placeholder="••••••" required>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-login">
+                                Entrar
+                            </button>
+                        </form>
+                        
+                        <div class="forgot-password">
+                            <a href="#" data-bs-toggle="modal" data-bs-target="#forgotPasswordModal">
+                                ¿Olvidaste tu contraseña?
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Recuperar Contraseña -->
+    <div class="modal fade" id="forgotPasswordModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fas fa-key me-2"></i>
+                        Recuperar contraseña
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="text-center mb-3">
+                        <i class="fas fa-envelope text-primary" style="font-size: 3rem; color: #00d4aa !important;"></i>
+                    </div>
+                    <p class="text-center mb-4">Ingresa tu correo electrónico y te enviaremos instrucciones para recuperar tu acceso</p>
+                    
+                    <form id="recoveryForm">
+                        <div class="form-group mb-3">
+                            <label for="emailRecovery" class="form-label">Correo electrónico</label>
+                            <input type="email" class="form-control" id="emailRecovery" 
+                                   placeholder="tu.correo@ferrecar.cl" required>
+                        </div>
+                        
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle me-2"></i>
+                            <small>Recibirás un correo con las instrucciones en los próximos minutos.</small>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-success" onclick="sendRecoveryEmail()">
+                        <i class="fas fa-paper-plane me-2"></i>
+                        Enviar instrucciones
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Función para enviar correo de recuperación
+        function sendRecoveryEmail() {
+            const email = document.getElementById('emailRecovery').value;
+            
+            if (email) {
+                // Llamada AJAX real al servidor
+                fetch('{% url "recuperar_password" %}', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({email: email})
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success && data.redirect) {
+                        // REDIRECCIÓN DIRECTA: Cerrar modal y ir al formulario
+                        const modal = bootstrap.Modal.getInstance(document.getElementById('forgotPasswordModal'));
+                        modal.hide();
+                        
+                        // Mensaje rápido y redirección
+                        alert('✅ ' + data.message);
+                        window.location.href = data.redirect;
+                        
+                    } else if (data.success) {
+                        alert('✅ ' + data.message);
+                        
+                        // Cerrar modal
+                        const modal = bootstrap.Modal.getInstance(document.getElementById('forgotPasswordModal'));
+                        modal.hide();
+                        
+                        // Limpiar campo
+                        document.getElementById('emailRecovery').value = '';
+                    } else {
+                        alert('❌ Error: ' + data.message);
+                    }
+                })
+                .catch(error => {
+                    alert('❌ Error de conexión. Intenta nuevamente.');
+                });
+            } else {
+                alert('Por favor, ingresa tu correo electrónico.');
+            }
+        }
+    </script>
+</body>
+</html>
